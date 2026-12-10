@@ -15,7 +15,7 @@ private:
     std::string name;
     int seed;
 
-    std::vector<int> results; // Stores the results of each round: 1 means cooperate, 0 means defect. Even indices for player 1, odd indices for player 2
+    std::vector<int> results; // Stores the results of each round: 0 means cooperate, 1 means defect. Even indices for player 1, odd indices for player 2
 
     StrategyType player1;
     StrategyType player2;
@@ -41,20 +41,20 @@ public:
     {
         int move1 = player1->makeMove(results);
         int move2 = player2->makeMove(results);
-        if (move1 == 1 && move2 == 1)
+        if (move1 == 0 && move2 == 0)
         {
             player1->addPoints(3);
             player2->addPoints(3);
         }
-        else if (move1 == 1 && move2 == 0)
+        else if (move1 == 0 && move2 == 1)
         {
             player2->addPoints(5);
         }
-        else if (move1 == 0 && move2 == 1)
+        else if (move1 == 1 && move2 == 0)
         {
             player1->addPoints(5);
         }
-        else if (move1 == 0 && move2 == 0)
+        else if (move1 == 1 && move2 == 1)
         {
             player1->addPoints(1);
             player2->addPoints(1);
